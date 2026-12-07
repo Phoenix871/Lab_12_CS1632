@@ -19,7 +19,7 @@ public class Main {
 
             //Checks if the user wants to run the test (all the magic gonna happen here)
             if (inputNum == 1) {
-                int n = 1000; // The amount of numbers to be generated
+                int n = 10000; // The amount of numbers to be generated
 
                 //BST and TreeMap objects coming right up (plus an arraylist)
                 BinaryTree<Integer> myBST = new BinaryTree<>();
@@ -28,7 +28,7 @@ public class Main {
 
                 //Insertion time
                 for (int i = 1; i <= n; i++) {
-                    Integer randNum = ((int) (Math.random() *  100) + 1); //generates a random number to be inserted
+                    Integer randNum = ((int) (Math.random() *  1000) + 1); //generates a random number to be inserted
 
                     //Inserting the values
                     myBST.insertNode(randNum);
@@ -37,11 +37,10 @@ public class Main {
                 }
 
                 //Searching time
-                System.out.print("Type a value from 1 to 100 to find: ");
-                int numToFind = input.nextInt();
+                int numToFind = ((int)(Math.random() * 1000) + 1); //decided to switch to a random value to be found
 
                 //Checks to make sure a valid integer is being searched for
-                if (numToFind >= 1 && numToFind <= 100) {
+                if (numToFind >= 1 && numToFind <= 1000) {
                     //Create timing objects for BST======================================
                     long BSTStartTime = System.nanoTime();
 
@@ -49,7 +48,7 @@ public class Main {
                     myBST.findNode(numToFind);
 
                     long BSTEndTime = System.nanoTime();
-                    long BSTTotalTime = (BSTEndTime - BSTStartTime) / 1000000; //measures in milliseconds
+                    long BSTTotalTime = (BSTEndTime - BSTStartTime) / 1000; //measures in micro seconds
                     //===================================================================
 
 
@@ -60,7 +59,7 @@ public class Main {
                     myTreeMap.get(numToFind);
 
                     long TreeMapEndTime = System.nanoTime();
-                    long TreeMapTotalTime = (TreeMapEndTime - TreeMapStartTime) / 1000000; //measures in milliseconds
+                    long TreeMapTotalTime = (TreeMapEndTime - TreeMapStartTime) / 1000; //measures in micro seconds
                     //===================================================================
 
                     //Print out the total Times
